@@ -24,6 +24,10 @@
   <button id="reset" disabled>Reset</button>
   <p id="komunikat"></p>
 
+  <!-- WŁASNĄ RĘKĄ: lista
+       Tu wpisz sam(a) historię skończonych cykli (np. lista z godziną i długością cyklu).
+       Ten fragment pisze uczeń, nie agent. Commit: "wlasna reka: historia cykli" -->
+
   <script>
     var pozostalo = 0;   // sekundy do konca (moga byc ulamkowe)
     var koniec = 0;      // Date.now() chwili, w ktorej cykl sie skonczy
@@ -55,8 +59,22 @@
       document.getElementById("dlugosc").disabled = stan !== "stoi";
     }
 
+    // Zasada 7: na koniec cyklu krotki dzwiek; jego brak nie psuje minutnika
+    function pip() {
+      try {
+        var ac = new (window.AudioContext || window.webkitAudioContext)();
+        var ton = ac.createOscillator();
+        ton.frequency.value = 880;
+        ton.connect(ac.destination);
+        ton.start();
+        ton.stop(ac.currentTime + 0.4);
+      } catch (e) {}
+    }
+
     document.getElementById("start").onclick = function () {
       if (licznik) return; // juz odlicza - drugi Start nic nie robi
+      document.getElementById("komunikat").textContent = "";
+      document.title = "Minutnik";
       if (pozostalo === 0) {
         // Zasada 2: zla dlugosc nie uruchamia minutnika, tylko pokazuje komunikat
         var minuty = odczytajMinuty(document.getElementById("dlugosc").value);
@@ -78,7 +96,11 @@
           clearInterval(licznik);
           licznik = null;
           ustawPrzyciski("stoi");
-          document.getElementById("komunikat").textContent = "Koniec!";
+          // Zasada 7: zatrzymanie na 00:00, komunikat, dzwiek i znak w tytule karty
+          document.getElementById("komunikat").textContent = "Koniec cyklu!";
+          document.title = "Koniec cyklu! - Minutnik";
+          pip();
+          // WŁASNĄ RĘKĄ: lista - tu dopisz dodanie skonczonego cyklu do historii
         }
       }, 250);
     };
@@ -96,6 +118,7 @@
       clearInterval(licznik);
       licznik = null;
       ustawPrzyciski("stoi");
+      document.title = "Minutnik";
       pozostalo = 0;
       var minuty = odczytajMinuty(document.getElementById("dlugosc").value);
       document.getElementById("czas").textContent = minuty > 0 && minuty <= 180 ? formatuj(Math.round(minuty * 60)) : "00:00";
