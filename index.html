@@ -51,6 +51,8 @@
       document.getElementById("start").disabled = stan === "chodzi";
       document.getElementById("pauza").disabled = stan !== "chodzi";
       document.getElementById("reset").disabled = stan === "stoi";
+      // Zasada 6: dlugosci nie da sie zmienic w trakcie cyklu (takze na pauzie)
+      document.getElementById("dlugosc").disabled = stan !== "stoi";
     }
 
     document.getElementById("start").onclick = function () {
