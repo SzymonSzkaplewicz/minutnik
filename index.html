@@ -15,7 +15,7 @@
 <body>
   <h1>Minutnik</h1>
   <label for="dlugosc">Długość cyklu (minuty):</label>
-  <input type="number" id="dlugosc" value="25">
+  <input type="text" inputmode="decimal" id="dlugosc" value="25">
   <div id="czas">25:00</div>
   <button id="start">Start</button>
   <button id="pauza">Pauza</button>
@@ -26,6 +26,11 @@
     var pozostalo = 0;
     var licznik = null;
 
+    // Zasada 1: ulamek mozna wpisac z przecinkiem albo z kropka (25,5 = 25.5)
+    function odczytajMinuty(tekst) {
+      return Number(tekst.trim().replace(",", "."));
+    }
+
     function pokaz() {
       var m = Math.floor(pozostalo / 60);
       var s = pozostalo % 60;
@@ -34,7 +39,7 @@
 
     document.getElementById("start").onclick = function () {
       if (pozostalo === 0) {
-        pozostalo = Number(document.getElementById("dlugosc").value) * 60;
+        pozostalo = Math.round(odczytajMinuty(document.getElementById("dlugosc").value) * 60);
       }
       licznik = setInterval(function () {
         pozostalo--;
