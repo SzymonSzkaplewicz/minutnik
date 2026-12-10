@@ -25,7 +25,8 @@
   <p id="komunikat"></p>
 
   <script>
-    var pozostalo = 0;
+    var pozostalo = 0;   // sekundy do konca (moga byc ulamkowe)
+    var koniec = 0;      // Date.now() chwili, w ktorej cykl sie skonczy
     var licznik = null;
 
     // Zasada 1: ulamek mozna wpisac z przecinkiem albo z kropka (25,5 = 25.5)
@@ -41,7 +42,7 @@
     }
 
     function pokaz() {
-      document.getElementById("czas").textContent = formatuj(pozostalo);
+      document.getElementById("czas").textContent = formatuj(Math.ceil(pozostalo));
     }
 
     document.getElementById("start").onclick = function () {
@@ -55,18 +56,25 @@
         document.getElementById("blad").textContent = "";
         pozostalo = Math.round(minuty * 60);
       }
+      koniec = Date.now() + pozostalo * 1000;
       licznik = setInterval(function () {
-        pozostalo--;
+        // Zasada 4: liczymy od zegara, a nie od liczby tykniec,
+        // wiec minutnik sie nie spoznia, gdy karta jest w tle
+        pozostalo = Math.max(0, (koniec - Date.now()) / 1000);
         pokaz();
         if (pozostalo === 0) {
           clearInterval(licznik);
           document.getElementById("komunikat").textContent = "Koniec!";
         }
-      }, 1000);
+      }, 250);
     };
 
     document.getElementById("pauza").onclick = function () {
       clearInterval(licznik);
+      if (licznik) {
+        pozostalo = Math.max(0, (koniec - Date.now()) / 1000);
+        licznik = null;
+      }
     };
 
     document.getElementById("reset").onclick = function () {
