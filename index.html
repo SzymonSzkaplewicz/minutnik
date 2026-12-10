@@ -10,12 +10,14 @@
     input { font-size: 18px; width: 100px; padding: 4px; }
     button { font-size: 18px; padding: 8px 16px; margin: 4px; }
     #komunikat { font-weight: bold; min-height: 1.2em; }
+    #blad { color: #b00020; min-height: 1.2em; }
   </style>
 </head>
 <body>
   <h1>Minutnik</h1>
   <label for="dlugosc">Długość cyklu (minuty):</label>
   <input type="text" inputmode="decimal" id="dlugosc" value="25">
+  <p id="blad"></p>
   <div id="czas">25:00</div>
   <button id="start">Start</button>
   <button id="pauza">Pauza</button>
@@ -39,7 +41,14 @@
 
     document.getElementById("start").onclick = function () {
       if (pozostalo === 0) {
-        pozostalo = Math.round(odczytajMinuty(document.getElementById("dlugosc").value) * 60);
+        // Zasada 2: zla dlugosc nie uruchamia minutnika, tylko pokazuje komunikat
+        var minuty = odczytajMinuty(document.getElementById("dlugosc").value);
+        if (!(minuty > 0 && minuty <= 180)) {
+          document.getElementById("blad").textContent = "Wpisz długość od 0,1 do 180 minut.";
+          return;
+        }
+        document.getElementById("blad").textContent = "";
+        pozostalo = Math.round(minuty * 60);
       }
       licznik = setInterval(function () {
         pozostalo--;
