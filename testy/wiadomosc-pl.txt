@@ -1,8 +1,0 @@
-Minutnik, który spełnia siedem zasad naraz
-Skończ minutnik tak, żeby wszystkie siedem zasad było spełnionych naraz — to jest trudniejsze niż spełnienie każdej z osobna. Blok „Własną ręką: lista” jest częścią tego zadania: historia skończonych cykli ma być w aplikacji, wpisana twoją ręką.
-Warunki są cztery i wszystkie widać w repozytorium:
-
-* każda zmiana agenta jest przeczytana, zanim ją przyjmiesz; przy dłuższych zaplanuj na to dziesięć minut, bo tyle to naprawdę zajmuje;
-* każda prośba ma osobny commit, żeby historia mówiła, ile podejść zajęła która zasada, a zmiana wpisana własną ręką ma swój, z opisem `wlasna reka: historia cykli`;
-* w `README.md` są cztery liczby z tej lekcji, z datą i nazwą narzędzia: na ile tokenów rozpada się twoja pierwsza wiadomość do agenta po polsku i na ile po angielsku, oraz okno kontekstu i maksymalna długość odpowiedzi twojego modelu — te dwie z linkiem do strony, na której są podane. Jeśli którejś nie da się znaleźć, zapisz i to: brak liczby też jest wynikiem;
-* w `README.md` jest też wynik jednej próby: wpisz w pole długości `25,5`, a potem `25.5`, i zapisz, co się stało w każdym z tych przypadków.
