@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minutnik</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; text-align: center; }
+    #czas { font-size: 72px; font-weight: bold; margin: 24px 0; }
+    input { font-size: 18px; width: 100px; padding: 4px; }
+    button { font-size: 18px; padding: 8px 16px; margin: 4px; }
+    #komunikat { font-weight: bold; min-height: 1.2em; }
+  </style>
+</head>
+<body>
+  <h1>Minutnik</h1>
+  <label for="dlugosc">Długość cyklu (minuty):</label>
+  <input type="number" id="dlugosc" value="25">
+  <div id="czas">25:00</div>
+  <button id="start">Start</button>
+  <button id="pauza">Pauza</button>
+  <button id="reset">Reset</button>
+  <p id="komunikat"></p>
+
+  <script>
+    var pozostalo = 0;
+    var licznik = null;
+
+    function pokaz() {
+      var m = Math.floor(pozostalo / 60);
+      var s = pozostalo % 60;
+      document.getElementById("czas").textContent = m + ":" + s;
+    }
+
+    document.getElementById("start").onclick = function () {
+      if (pozostalo === 0) {
+        pozostalo = Number(document.getElementById("dlugosc").value) * 60;
+      }
+      licznik = setInterval(function () {
+        pozostalo--;
+        pokaz();
+        if (pozostalo === 0) {
+          clearInterval(licznik);
+          document.getElementById("komunikat").textContent = "Koniec!";
+        }
+      }, 1000);
+    };
+
+    document.getElementById("pauza").onclick = function () {
+      clearInterval(licznik);
+    };
+
+    document.getElementById("reset").onclick = function () {
+      clearInterval(licznik);
+      pozostalo = 0;
+      document.getElementById("czas").textContent = "25:00";
+      document.getElementById("komunikat").textContent = "";
+    };
+  </script>
+</body>
+</html>
