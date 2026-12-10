@@ -33,10 +33,15 @@
       return Number(tekst.trim().replace(",", "."));
     }
 
+    // Zasada 3: czas zawsze jako MM:SS, z zerem na poczatku
+    function formatuj(sekundy) {
+      var m = Math.floor(sekundy / 60);
+      var s = sekundy % 60;
+      return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    }
+
     function pokaz() {
-      var m = Math.floor(pozostalo / 60);
-      var s = pozostalo % 60;
-      document.getElementById("czas").textContent = m + ":" + s;
+      document.getElementById("czas").textContent = formatuj(pozostalo);
     }
 
     document.getElementById("start").onclick = function () {
@@ -67,7 +72,8 @@
     document.getElementById("reset").onclick = function () {
       clearInterval(licznik);
       pozostalo = 0;
-      document.getElementById("czas").textContent = "25:00";
+      var minuty = odczytajMinuty(document.getElementById("dlugosc").value);
+      document.getElementById("czas").textContent = minuty > 0 && minuty <= 180 ? formatuj(Math.round(minuty * 60)) : "00:00";
       document.getElementById("komunikat").textContent = "";
     };
   </script>
