@@ -1,0 +1,8 @@
+A timer that meets seven rules at once
+Finish the timer so that all seven rules are met at once — that is harder than meeting each of them separately. The "By your own hand: list" block is part of this task: the history of finished cycles must be in the app, typed in by your own hand.
+There are four conditions, and all of them are visible in the repository:
+
+* every change made by the agent is read before you accept it; for the longer ones plan ten minutes for it, because that is how long it really takes;
+* every request has a separate commit, so that the history shows how many attempts each rule took, and the change typed in by your own hand has its own, with the description `wlasna reka: historia cykli`;
+* `README.md` contains four numbers from this lesson, with the date and the name of the tool: how many tokens your first message to the agent breaks into in Polish and how many in English, and the context window and the maximum response length of your model — those two with a link to the page where they are given. If one of them cannot be found, write that down too: a missing number is also a result;
+* `README.md` also contains the result of one test: type `25,5` into the length field, then `25.5`, and write down what happened in each case.
