@@ -20,8 +20,8 @@
   <p id="blad"></p>
   <div id="czas">25:00</div>
   <button id="start">Start</button>
-  <button id="pauza">Pauza</button>
-  <button id="reset">Reset</button>
+  <button id="pauza" disabled>Pauza</button>
+  <button id="reset" disabled>Reset</button>
   <p id="komunikat"></p>
 
   <script>
@@ -45,7 +45,16 @@
       document.getElementById("czas").textContent = formatuj(Math.ceil(pozostalo));
     }
 
+    // Zasada 5: przyciski dzialaja tylko wtedy, gdy maja sens
+    // stan: "stoi" (nowy cykl), "chodzi" albo "pauza"
+    function ustawPrzyciski(stan) {
+      document.getElementById("start").disabled = stan === "chodzi";
+      document.getElementById("pauza").disabled = stan !== "chodzi";
+      document.getElementById("reset").disabled = stan === "stoi";
+    }
+
     document.getElementById("start").onclick = function () {
+      if (licznik) return; // juz odlicza - drugi Start nic nie robi
       if (pozostalo === 0) {
         // Zasada 2: zla dlugosc nie uruchamia minutnika, tylko pokazuje komunikat
         var minuty = odczytajMinuty(document.getElementById("dlugosc").value);
@@ -57,6 +66,7 @@
         pozostalo = Math.round(minuty * 60);
       }
       koniec = Date.now() + pozostalo * 1000;
+      ustawPrzyciski("chodzi");
       licznik = setInterval(function () {
         // Zasada 4: liczymy od zegara, a nie od liczby tykniec,
         // wiec minutnik sie nie spoznia, gdy karta jest w tle
@@ -64,6 +74,8 @@
         pokaz();
         if (pozostalo === 0) {
           clearInterval(licznik);
+          licznik = null;
+          ustawPrzyciski("stoi");
           document.getElementById("komunikat").textContent = "Koniec!";
         }
       }, 250);
@@ -75,10 +87,13 @@
         pozostalo = Math.max(0, (koniec - Date.now()) / 1000);
         licznik = null;
       }
+      ustawPrzyciski("pauza");
     };
 
     document.getElementById("reset").onclick = function () {
       clearInterval(licznik);
+      licznik = null;
+      ustawPrzyciski("stoi");
       pozostalo = 0;
       var minuty = odczytajMinuty(document.getElementById("dlugosc").value);
       document.getElementById("czas").textContent = minuty > 0 && minuty <= 180 ? formatuj(Math.round(minuty * 60)) : "00:00";
