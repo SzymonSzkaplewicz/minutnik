@@ -149,7 +149,7 @@ public partial class MainWindow : Window
             _isBreak = false;
             _phaseStarted = false;
             _completedCycles++;
-            _history.Add($"Cykl #{_completedCycles}");
+            _history.Add($"{DateTime.Now:HH:mm:ss} — Cykl #{_completedCycles}");
             HistoryList.ItemsSource = _history.ToArray();
             _remaining = WorkDuration;
         }
