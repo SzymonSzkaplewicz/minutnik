@@ -17,6 +17,7 @@
                 <TextBlock Text="Cykle" FontSize="14" HorizontalAlignment="Center" />
                 <TextBlock x:Name="CyclesText" Text="0" FontSize="32"
                            HorizontalAlignment="Center" />
+                <ListBox Name="HistoryList" />
             </StackPanel>
         </StackPanel>
 

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Data.Converters;
@@ -16,6 +17,7 @@ public partial class MainWindow : Window
     private int _completedCycles;
     private TimeSpan _remaining;
     private DateTime _phaseEnd;
+    private readonly List<string> _history = new();
 
     public MainWindow()
     {
@@ -147,6 +149,8 @@ public partial class MainWindow : Window
             _isBreak = false;
             _phaseStarted = false;
             _completedCycles++;
+            _history.Add($"Cykl #{_completedCycles}");
+            HistoryList.ItemsSource = _history.ToArray();
             _remaining = WorkDuration;
         }
 
