@@ -33,13 +33,13 @@
                        VerticalAlignment="Center" />
             <NumericUpDown x:Name="WorkMinutesInput" Grid.Row="0" Grid.Column="1"
                            Value="25" Minimum="1" Maximum="180" Increment="1"
-                           FormatString="0" MinWidth="130"
+                           MinWidth="130"
                            ValueChanged="OnDurationChanged" />
             <TextBlock Grid.Row="1" Grid.Column="0" Text="Przerwa (min):"
                        VerticalAlignment="Center" />
             <NumericUpDown x:Name="BreakMinutesInput" Grid.Row="1" Grid.Column="1"
                            Value="5" Minimum="1" Maximum="180" Increment="1"
-                           FormatString="0" MinWidth="130"
+                           MinWidth="130"
                            ValueChanged="OnDurationChanged" />
         </Grid>
     </StackPanel>
