@@ -2,8 +2,45 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="420" d:DesignHeight="320"
         x:Class="minutnik.MainWindow"
-        Title="minutnik">
-    Welcome to Avalonia!
+        Width="420" Height="320" MinWidth="360" MinHeight="300"
+        Title="Minutnik">
+    <StackPanel Margin="24" Spacing="16" VerticalAlignment="Center">
+        <TextBlock x:Name="PhaseText" Text="Praca" FontSize="20"
+                   HorizontalAlignment="Center" />
+
+        <StackPanel Orientation="Horizontal" Spacing="24" HorizontalAlignment="Center">
+            <TextBlock x:Name="TimeText" Text="25:00" FontSize="56" FontWeight="Bold"
+                       VerticalAlignment="Center" />
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Cykle" FontSize="14" HorizontalAlignment="Center" />
+                <TextBlock x:Name="CyclesText" Text="0" FontSize="32"
+                           HorizontalAlignment="Center" />
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+            <Button x:Name="StartPauseButton" Content="Start" MinWidth="100"
+                    HorizontalContentAlignment="Center" Click="OnStartPauseClick" />
+            <Button x:Name="ResetButton" Content="Reset" MinWidth="100"
+                    HorizontalContentAlignment="Center" Click="OnResetClick" />
+        </StackPanel>
+
+        <Grid ColumnDefinitions="Auto,Auto" RowDefinitions="Auto,Auto"
+              ColumnSpacing="12" RowSpacing="8" HorizontalAlignment="Center">
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Praca (min):"
+                       VerticalAlignment="Center" />
+            <NumericUpDown x:Name="WorkMinutesInput" Grid.Row="0" Grid.Column="1"
+                           Value="25" Minimum="1" Maximum="180" Increment="1"
+                           FormatString="0" MinWidth="130"
+                           ValueChanged="OnDurationChanged" />
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Przerwa (min):"
+                       VerticalAlignment="Center" />
+            <NumericUpDown x:Name="BreakMinutesInput" Grid.Row="1" Grid.Column="1"
+                           Value="5" Minimum="1" Maximum="180" Increment="1"
+                           FormatString="0" MinWidth="130"
+                           ValueChanged="OnDurationChanged" />
+        </Grid>
+    </StackPanel>
 </Window>
